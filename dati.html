@@ -259,6 +259,12 @@
             <div id="stats-row" class="stats-row"></div>
         </div>
 
+        <!-- Legenda sensori -->
+        <div class="card" id="legend-card" style="display:none">
+            <div class="section-title">Legenda sensori</div>
+            <div id="legend-content" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;font-size:0.83rem;"></div>
+        </div>
+
         <!-- Grafico -->
         <div class="card">
             <div class="section-title">Andamento temperatura giornaliera</div>
@@ -288,10 +294,20 @@ let chart = null;
 
 const SENSOR_COLORS = {
     air1:  '0,102,204',
-    air2:  '120,0,180',
+    air2:  '80,0,160',
     ext:   '200,100,0',
     rock:  '140,80,30',
+    rock2: '190,120,50',
     water: '0,130,130',
+};
+
+const SENSOR_LEGEND = {
+    'A1': { desc: 'Temperatura aria — posizione 1',      color: '0,102,204'  },
+    'A2': { desc: 'Temperatura aria — posizione 2',      color: '80,0,160'   },
+    'W1': { desc: 'Temperatura acqua — posizione 1',     color: '0,130,130'  },
+    'R1': { desc: 'Temperatura roccia — posizione R1',   color: '140,80,30'  },
+    'R4': { desc: 'Temperatura roccia — posizione R4',   color: '190,120,50' },
+    'E1': { desc: 'Temperatura esterna (riferimento)',   color: '200,100,0'  },
 };
 
 const stationKey = new URLSearchParams(window.location.search).get('station') || 'fvg01';
@@ -363,6 +379,23 @@ async function loadData() {
 
         document.getElementById('date-from').value = meta.date_min;
         document.getElementById('date-to').value   = meta.date_max;
+
+        // Build legend from active sensors
+        const legendCard    = document.getElementById('legend-card');
+        const legendContent = document.getElementById('legend-content');
+        const sensorLabels  = Object.values(meta.sensors);
+        const knownLabels   = sensorLabels.filter(lbl => SENSOR_LEGEND[lbl]);
+        if (knownLabels.length > 0) {
+            legendCard.style.display = '';
+            legendContent.innerHTML = knownLabels.map(lbl => {
+                const entry = SENSOR_LEGEND[lbl];
+                return `<div style="display:flex;align-items:center;gap:6px;min-width:260px">
+                    <span style="display:inline-block;width:28px;height:14px;border-radius:3px;background:rgb(${entry.color});flex-shrink:0"></span>
+                    <strong style="color:rgb(${entry.color})">${lbl}</strong>
+                    <span style="color:#555">${entry.desc}</span>
+                </div>`;
+            }).join('');
+        }
 
         const csvResp = await fetch(`data/${stationKey}.csv`);
         if (!csvResp.ok) throw new Error(`CSV non trovato: data/${stationKey}.csv`);
