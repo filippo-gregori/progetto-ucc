@@ -3,7 +3,6 @@
   "name": "Grotta delle Torri di Slivia",
   "sensors": {
     "air1":  "A1",
-    "air2":  "A2",
     "water": "W1",
     "rock":  "R1",
     "ext":   "E1"

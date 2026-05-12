@@ -364,27 +364,39 @@ async function loadData() {
             });
         });
 
+        const csvResp = await fetch(`data/${stationKey}.csv`);
+        if (!csvResp.ok) throw new Error(`CSV non trovato: data/${stationKey}.csv`);
+        const parsed = Papa.parse(await csvResp.text(), { header: true, dynamicTyping: true, skipEmptyLines: true });
+        allData = parsed.data;
+
+        // Determine which sensors have actual data
+        const hasData = {};
+        for (const key of Object.keys(meta.sensors)) {
+            hasData[key] = allData.some(r => r[`${key}_mean`] != null);
+        }
+
         const container = document.getElementById('sensor-toggles');
-        let first = true;
+        let firstActive = true;
         for (const [key, label] of Object.entries(meta.sensors)) {
             const btn = document.createElement('button');
-            btn.className = 'sensor-btn' + (first ? ' active' : '');
+            const active = hasData[key] && firstActive;
+            btn.className = 'sensor-btn' + (active ? ' active' : '');
+            if (hasData[key] && firstActive) firstActive = false;
             btn.dataset.sensor = key;
             btn.style.setProperty('--sc', `rgb(${colorOf(key)})`);
             btn.textContent = label;
+            if (!hasData[key]) btn.title = 'Nessun dato disponibile';
             btn.addEventListener('click', () => { btn.classList.toggle('active'); updateChart(); });
             container.appendChild(btn);
-            first = false;
         }
 
         document.getElementById('date-from').value = meta.date_min;
         document.getElementById('date-to').value   = meta.date_max;
 
-        // Build legend from active sensors
+        // Build legend
         const legendCard    = document.getElementById('legend-card');
         const legendContent = document.getElementById('legend-content');
-        const sensorLabels  = Object.values(meta.sensors);
-        const knownLabels   = sensorLabels.filter(lbl => SENSOR_LEGEND[lbl]);
+        const knownLabels   = Object.values(meta.sensors).filter(lbl => SENSOR_LEGEND[lbl]);
         if (knownLabels.length > 0) {
             legendCard.style.display = '';
             legendContent.innerHTML = knownLabels.map(lbl => {
@@ -396,11 +408,6 @@ async function loadData() {
                 </div>`;
             }).join('');
         }
-
-        const csvResp = await fetch(`data/${stationKey}.csv`);
-        if (!csvResp.ok) throw new Error(`CSV non trovato: data/${stationKey}.csv`);
-        const parsed = Papa.parse(await csvResp.text(), { header: true, dynamicTyping: true, skipEmptyLines: true });
-        allData = parsed.data;
 
         document.getElementById('msg').style.display = 'none';
         document.getElementById('content').style.display = 'block';
