@@ -372,7 +372,10 @@ async function loadData() {
         // Determine which sensors have actual data
         const hasData = {};
         for (const key of Object.keys(meta.sensors)) {
-            hasData[key] = allData.some(r => r[`${key}_mean`] != null);
+            hasData[key] = allData.some(r => {
+                const v = r[`${key}_mean`];
+                return v != null && v !== '' && isFinite(v);
+            });
         }
 
         const container = document.getElementById('sensor-toggles');
