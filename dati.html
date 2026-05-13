@@ -388,8 +388,13 @@ async function loadData() {
             btn.dataset.sensor = key;
             btn.style.setProperty('--sc', `rgb(${colorOf(key)})`);
             btn.textContent = label;
-            if (!hasData[key]) btn.title = 'Nessun dato disponibile';
-            btn.addEventListener('click', () => { btn.classList.toggle('active'); updateChart(); });
+            if (!hasData[key]) {
+                btn.title = 'Nessun dato disponibile';
+                btn.disabled = true;
+                btn.style.opacity = '0.4';
+                btn.style.cursor = 'not-allowed';
+            }
+            btn.addEventListener('click', () => { if (!btn.disabled) { btn.classList.toggle('active'); updateChart(); } });
             container.appendChild(btn);
         }
 
