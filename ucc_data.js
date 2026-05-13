@@ -88,8 +88,7 @@ var uccData = {
         "altri parametri misurati": "umidità",
         "anno inizio monitoraggio": "2025",
         "collaborazioni": "Grotta Torri di Slivia srl, Società Adriatica di Speleologia",
-        "scheda_pdf": "Schede%20stazioni/FVG-01-TorridiSlivia/UCC-FVG-01-TorridiSlivia.pdf",
-        "dati_url": "dati.html?station=fvg01"
+        "scheda_pdf": "Schede%20stazioni/FVG-01-TorridiSlivia/UCC-FVG-01-TorridiSlivia.pdf"
       }
     },
     {
@@ -416,8 +415,7 @@ var uccData = {
         "altri parametri misurati": "",
         "anno inizio monitoraggio": "2024",
         "collaborazioni": "Dip. Scienze della Terra, Firenze",
-        "scheda_pdf": "Schede%20stazioni/TOS-01-Corchia-GdNeve/UCC-TOS-01-Corchia-GdNeve2.pdf",
-        "dati_url": "dati.html?station=tos01"
+        "scheda_pdf": "Schede%20stazioni/TOS-01-Corchia-GdNeve/UCC-TOS-01-Corchia-GdNeve2.pdf"
       }
     },
     {

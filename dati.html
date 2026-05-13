@@ -293,21 +293,21 @@ let meta = {};
 let chart = null;
 
 const SENSOR_COLORS = {
-    air1:  '0,102,204',
-    air2:  '190,120,50',   // air2 col used as R4 (deep rock)
-    ext:   '200,100,0',
-    rock:  '140,80,30',
-    rock2: '190,120,50',
-    water: '0,130,130',
+    air1:  '120,0,200',    // A1  — viola
+    air2:  '100,55,20',    // R4  — marrone scuro
+    ext:   '40,160,60',    // E1  — verde
+    rock:  '210,130,40',   // R1  — arancione/marrone chiaro
+    rock2: '100,55,20',    // R4  — marrone scuro
+    water: '0,150,220',    // W1  — azzurro
 };
 
 const SENSOR_LEGEND = {
-    'A1': { desc: 'Temperatura aria',                             color: '0,102,204'  },
-    'A2': { desc: 'Temperatura aria — posizione 2',               color: '80,0,160'   },
-    'W1': { desc: 'Temperatura acqua',                            color: '0,130,130'  },
-    'R1': { desc: 'Temperatura roccia',                           color: '140,80,30'  },
-    'R4': { desc: 'Temperatura roccia a profondità maggiore',     color: '190,120,50' },
-    'E1': { desc: 'Temperatura esterna',                          color: '200,100,0'  },
+    'A1': { desc: 'Temperatura aria',                           color: '120,0,200'  },
+    'A2': { desc: 'Temperatura aria — posizione 2',             color: '120,0,200'  },
+    'W1': { desc: 'Temperatura acqua',                          color: '0,150,220'  },
+    'R1': { desc: 'Temperatura roccia',                         color: '210,130,40' },
+    'R4': { desc: 'Temperatura roccia a profondità maggiore',   color: '100,55,20'  },
+    'E1': { desc: 'Temperatura esterna',                        color: '40,160,60'  },
 };
 
 const stationKey = new URLSearchParams(window.location.search).get('station') || 'fvg01';
