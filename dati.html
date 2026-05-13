@@ -393,8 +393,9 @@ async function loadData() {
                 btn.disabled = true;
                 btn.style.opacity = '0.4';
                 btn.style.cursor = 'not-allowed';
+                btn.style.pointerEvents = 'none';
             }
-            btn.addEventListener('click', () => { if (!btn.disabled) { btn.classList.toggle('active'); updateChart(); } });
+            btn.addEventListener('click', () => { btn.classList.toggle('active'); updateChart(); });
             container.appendChild(btn);
         }
 
