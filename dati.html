@@ -567,7 +567,7 @@ function updateChart() {
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: {
-                        labels: { filter: item => item.text !== 'Max' && item.text !== 'Min' }
+                        labels: { filter: item => item.text && item.text !== 'Max' && item.text !== 'Min' }
                     },
                     tooltip: {
                         callbacks: {
