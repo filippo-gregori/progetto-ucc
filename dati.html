@@ -392,6 +392,7 @@ async function loadData() {
             const dateMap = new Map();
             for (const [key, info] of Object.entries(meta.sensors)) {
                 try {
+                    if (!info.csv) continue;
                     const resp = await fetch(info.csv);
                     if (!resp.ok) continue;
                     const parsed = Papa.parse(await resp.text(), { header: true, dynamicTyping: true, skipEmptyLines: true });
