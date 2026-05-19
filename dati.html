@@ -232,6 +232,10 @@
                     <div id="sensor-toggles" class="sensor-toggles"></div>
                 </div>
                 <div class="control-group">
+                    <label>Anomalie</label>
+                    <button id="anomaly-btn" class="sensor-btn" style="--sc:rgb(50,50,50)" onclick="toggleAnomalies()">⚠ Anomalie</button>
+                </div>
+                <div class="control-group">
                     <label>Dal</label>
                     <input type="date" id="date-from">
                 </div>
@@ -247,10 +251,6 @@
                         <button class="step-btn active" data-step="month">Mens.</button>
                         <button class="step-btn" data-step="quarter">Trim.</button>
                     </div>
-                </div>
-                <div class="control-group">
-                    <label>Anomalie</label>
-                    <button id="anomaly-btn" class="sensor-btn" style="--sc:rgb(50,50,50)" onclick="toggleAnomalies()">⚠ Anomalie</button>
                 </div>
                 <button class="btn" onclick="updateChart()">Aggiorna</button>
                 <button class="btn btn-secondary" onclick="downloadCSV()">⬇ Scarica CSV</button>
