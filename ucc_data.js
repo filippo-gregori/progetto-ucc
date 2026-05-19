@@ -415,7 +415,8 @@ var uccData = {
         "altri parametri misurati": "",
         "anno inizio monitoraggio": "2024",
         "collaborazioni": "Dip. Scienze della Terra, Firenze",
-        "scheda_pdf": "Schede%20stazioni/TOS-01-Corchia-GdNeve/UCC-TOS-01-Corchia-GdNeve2.pdf"
+        "scheda_pdf": "Schede%20stazioni/TOS-01-Corchia-GdNeve/UCC-TOS-01-Corchia-GdNeve2.pdf",
+        "dati_url": "dati.html?station=tos01"
       }
     },
     {

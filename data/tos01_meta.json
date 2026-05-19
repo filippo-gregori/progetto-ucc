@@ -2,11 +2,11 @@
   "station_id": "TOS-01",
   "name": "Antro del Corchia",
   "sensors": {
-    "air1": "A1",
+    "air2": "A1",
+    "rock":  "R1",
     "water": "W1",
-    "rock": "R1",
-    "air2": "R4",
-    "ext": "E1"
+    "air1":  "R4",
+    "ext":   "E1"
   },
   "date_min": "2024-05-22",
   "date_max": "2025-11-19"
