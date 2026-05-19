@@ -248,6 +248,10 @@
                         <button class="step-btn" data-step="quarter">Trim.</button>
                     </div>
                 </div>
+                <div class="control-group">
+                    <label>Qualità</label>
+                    <button id="anomaly-btn" class="step-btn" onclick="toggleAnomalies()">⚠ Mostra anomalie</button>
+                </div>
                 <button class="btn" onclick="updateChart()">Aggiorna</button>
                 <button class="btn btn-secondary" onclick="downloadCSV()">⬇ Scarica CSV</button>
             </div>
@@ -291,6 +295,7 @@
 let allData = [];
 let meta = {};
 let chart = null;
+let showAnomalies = false;
 
 const SENSOR_COLORS = {
     air1:  '100,55,20',    // R4  — marrone scuro
@@ -351,6 +356,19 @@ function colorOf(key) {
     return SENSOR_COLORS[key] || '100,100,100';
 }
 
+function getVal(row, key, field) {
+    if (!showAnomalies && row[`${key}_quality`] === 'bad') return null;
+    return row[`${key}_${field}`] ?? null;
+}
+
+function toggleAnomalies() {
+    showAnomalies = !showAnomalies;
+    const btn = document.getElementById('anomaly-btn');
+    btn.textContent = showAnomalies ? '⚠ Nascondi anomalie' : '⚠ Mostra anomalie';
+    btn.classList.toggle('active', showAnomalies);
+    updateChart();
+}
+
 async function loadData() {
     try {
         const metaResp = await fetch(`data/${stationKey}_meta.json`);
@@ -383,9 +401,10 @@ async function loadData() {
                         if (!row.date) continue;
                         if (!dateMap.has(row.date)) dateMap.set(row.date, { date: row.date });
                         const entry = dateMap.get(row.date);
-                        entry[`${key}_mean`] = row.avg_temperature;
-                        entry[`${key}_max`]  = row.max_temperature;
-                        entry[`${key}_min`]  = row.min_temperature;
+                        entry[`${key}_mean`]    = row.avg_temperature;
+                        entry[`${key}_max`]     = row.max_temperature;
+                        entry[`${key}_min`]     = row.min_temperature;
+                        entry[`${key}_quality`] = row.quality;
                     }
                 } catch (_) {}
             }
@@ -473,9 +492,9 @@ function updateChart() {
         statsEl.innerHTML = '<div class="stat-box"><div class="val" style="font-size:1rem">—</div><div class="lbl">Nessun sensore selezionato</div></div>';
     } else if (single) {
         const s = active[0];
-        const means = rows.map(r => r[`${s}_mean`]).filter(v => v != null);
-        const maxs  = rows.map(r => r[`${s}_max`]).filter(v => v != null);
-        const mins  = rows.map(r => r[`${s}_min`]).filter(v => v != null);
+        const means = rows.map(r => getVal(r, s, 'mean')).filter(v => v != null);
+        const maxs  = rows.map(r => getVal(r, s, 'max')).filter(v => v != null);
+        const mins  = rows.map(r => getVal(r, s, 'min')).filter(v => v != null);
         statsEl.innerHTML =
             `<div class="stat-box"><div class="val">${means.length ? (means.reduce((a,b)=>a+b)/means.length).toFixed(2) : '—'}</div><div class="lbl">Media (°C)</div></div>` +
             `<div class="stat-box"><div class="val">${maxs.length  ? Math.max(...maxs).toFixed(2)  : '—'}</div><div class="lbl">Massima (°C)</div></div>` +
@@ -484,9 +503,9 @@ function updateChart() {
     } else {
         let html = `<div class="stat-box"><div class="val">${rows.length}</div><div class="lbl">Giorni</div></div>`;
         for (const s of active) {
-            const means = rows.map(r => r[`${s}_mean`]).filter(v => v != null);
-            const maxs  = rows.map(r => r[`${s}_max`]).filter(v => v != null);
-            const mins  = rows.map(r => r[`${s}_min`]).filter(v => v != null);
+            const means = rows.map(r => getVal(r, s, 'mean')).filter(v => v != null);
+            const maxs  = rows.map(r => getVal(r, s, 'max')).filter(v => v != null);
+            const mins  = rows.map(r => getVal(r, s, 'min')).filter(v => v != null);
             html += `<div class="stat-box" style="border-color:rgb(${colorOf(s)});min-width:150px">` +
                 `<div class="lbl" style="color:rgb(${colorOf(s)})">${sensorLabel(s)}</div>` +
                 `<div class="val" style="font-size:1.1rem">${means.length ? (means.reduce((a,b)=>a+b)/means.length).toFixed(2) : '—'} °C</div>` +
@@ -505,27 +524,27 @@ function updateChart() {
         const c = colorOf(s);
         const ax = axisFor(s);
         datasets.push({
-            label: 'Max', data: rows.map(r => r[`${s}_max`]),
+            label: 'Max', data: rows.map(r => getVal(r, s, 'max')),
             borderColor: `rgba(${c},0.25)`, borderWidth: 1, borderDash: [4, 3],
-            pointRadius: 0, fill: 1, backgroundColor: `rgba(${c},0.10)`, order: 3, yAxisID: ax,
+            pointRadius: 0, fill: 1, backgroundColor: `rgba(${c},0.10)`, order: 3, yAxisID: ax, spanGaps: true,
         });
         datasets.push({
-            label: 'Min', data: rows.map(r => r[`${s}_min`]),
+            label: 'Min', data: rows.map(r => getVal(r, s, 'min')),
             borderColor: `rgba(${c},0.25)`, borderWidth: 1, borderDash: [4, 3],
-            pointRadius: 0, fill: false, order: 3, yAxisID: ax,
+            pointRadius: 0, fill: false, order: 3, yAxisID: ax, spanGaps: true,
         });
         datasets.push({
-            label: sensorLabel(s), data: rows.map(r => r[`${s}_mean`]),
+            label: sensorLabel(s), data: rows.map(r => getVal(r, s, 'mean')),
             borderColor: `rgba(${c},1)`, borderWidth: 2,
-            pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: ax,
+            pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: ax, spanGaps: true,
         });
     } else {
         for (const s of active) {
             const c = colorOf(s);
             datasets.push({
-                label: sensorLabel(s), data: rows.map(r => r[`${s}_mean`]),
+                label: sensorLabel(s), data: rows.map(r => getVal(r, s, 'mean')),
                 borderColor: `rgba(${c},1)`, borderWidth: 2,
-                pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: axisFor(s),
+                pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: axisFor(s), spanGaps: true,
             });
         }
     }
