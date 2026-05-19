@@ -469,24 +469,27 @@ function updateChart() {
     }
 
     // Datasets
+    const hasExt = active.includes('ext');
+    const axisFor = key => key === 'ext' ? 'y1' : 'y';
     const datasets = [];
     if (single) {
         const s = active[0];
         const c = colorOf(s);
+        const ax = axisFor(s);
         datasets.push({
             label: 'Max', data: rows.map(r => r[`${s}_max`]),
             borderColor: `rgba(${c},0.25)`, borderWidth: 1, borderDash: [4, 3],
-            pointRadius: 0, fill: 1, backgroundColor: `rgba(${c},0.10)`, order: 3,
+            pointRadius: 0, fill: 1, backgroundColor: `rgba(${c},0.10)`, order: 3, yAxisID: ax,
         });
         datasets.push({
             label: 'Min', data: rows.map(r => r[`${s}_min`]),
             borderColor: `rgba(${c},0.25)`, borderWidth: 1, borderDash: [4, 3],
-            pointRadius: 0, fill: false, order: 3,
+            pointRadius: 0, fill: false, order: 3, yAxisID: ax,
         });
         datasets.push({
             label: meta.sensors[s], data: rows.map(r => r[`${s}_mean`]),
             borderColor: `rgba(${c},1)`, borderWidth: 2,
-            pointRadius: 0, fill: false, order: 1, tension: 0.3,
+            pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: ax,
         });
     } else {
         for (const s of active) {
@@ -494,7 +497,7 @@ function updateChart() {
             datasets.push({
                 label: meta.sensors[s], data: rows.map(r => r[`${s}_mean`]),
                 borderColor: `rgba(${c},1)`, borderWidth: 2,
-                pointRadius: 0, fill: false, order: 1, tension: 0.3,
+                pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: axisFor(s),
             });
         }
     }
@@ -502,6 +505,7 @@ function updateChart() {
     if (chart) {
         chart.data.labels = labels;
         chart.data.datasets = datasets;
+        chart.options.scales.y1.display = hasExt;
         chart.options.scales.x.ticks.callback = function(value) {
             const label = this.getLabelForValue(value);
             return tickFilter(label) ? tickLabel(label) : null;
@@ -545,8 +549,16 @@ function updateChart() {
                         grid: { color: '#eee' }
                     },
                     y: {
+                        position: 'left',
                         title: { display: true, text: 'Temperatura (°C)', font: { size: 11 } },
                         grid: { color: '#eee' }, ticks: { font: { size: 11 } },
+                    },
+                    y1: {
+                        position: 'right',
+                        display: false,
+                        title: { display: true, text: 'T esterna (°C)', font: { size: 11 } },
+                        grid: { drawOnChartArea: false },
+                        ticks: { font: { size: 11 } },
                     }
                 }
             }
