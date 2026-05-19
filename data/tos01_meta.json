@@ -2,11 +2,11 @@
   "station_id": "TOS-01",
   "name": "Antro del Corchia",
   "sensors": {
-    "air2":  "A1",
-    "water": "W1",
-    "rock":  "R1",
-    "air1":  "R4"
+    "air2":  {"label": "A1", "csv": "Archivio_dati_grezzi/TOS-01/UCC-TOS-01_A1_daily_stats.csv"},
+    "water": {"label": "W1", "csv": "Archivio_dati_grezzi/TOS-01/UCC-TOS-01_W1_daily_stats.csv"},
+    "rock":  {"label": "R1", "csv": "Archivio_dati_grezzi/TOS-01/UCC-TOS-01_R1_daily_stats.csv"},
+    "air1":  {"label": "R4", "csv": "Archivio_dati_grezzi/TOS-01/UCC-TOS-01_R4_daily_stats.csv"}
   },
   "date_min": "2024-05-22",
-  "date_max": "2025-11-19"
+  "date_max": "2025-12-08"
 }

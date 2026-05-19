@@ -312,6 +312,11 @@ const SENSOR_LEGEND = {
 
 const stationKey = new URLSearchParams(window.location.search).get('station') || 'fvg01';
 
+function sensorLabel(key) {
+    const v = meta.sensors[key];
+    return typeof v === 'object' ? v.label : v;
+}
+
 const MESI = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 
 function getStep() {
@@ -364,10 +369,33 @@ async function loadData() {
             });
         });
 
-        const csvResp = await fetch(`data/${stationKey}.csv`);
-        if (!csvResp.ok) throw new Error(`CSV non trovato: data/${stationKey}.csv`);
-        const parsed = Papa.parse(await csvResp.text(), { header: true, dynamicTyping: true, skipEmptyLines: true });
-        allData = parsed.data;
+        // Detect format: new format has sensor values as objects {label, csv}
+        const isNewFormat = typeof Object.values(meta.sensors)[0] === 'object';
+
+        if (isNewFormat) {
+            const dateMap = new Map();
+            for (const [key, info] of Object.entries(meta.sensors)) {
+                try {
+                    const resp = await fetch(info.csv);
+                    if (!resp.ok) continue;
+                    const parsed = Papa.parse(await resp.text(), { header: true, dynamicTyping: true, skipEmptyLines: true });
+                    for (const row of parsed.data) {
+                        if (!row.date) continue;
+                        if (!dateMap.has(row.date)) dateMap.set(row.date, { date: row.date });
+                        const entry = dateMap.get(row.date);
+                        entry[`${key}_mean`] = row.avg_temperature;
+                        entry[`${key}_max`]  = row.max_temperature;
+                        entry[`${key}_min`]  = row.min_temperature;
+                    }
+                } catch (_) {}
+            }
+            allData = [...dateMap.values()].sort((a, b) => a.date.localeCompare(b.date));
+        } else {
+            const csvResp = await fetch(`data/${stationKey}.csv`);
+            if (!csvResp.ok) throw new Error(`CSV non trovato: data/${stationKey}.csv`);
+            const parsed = Papa.parse(await csvResp.text(), { header: true, dynamicTyping: true, skipEmptyLines: true });
+            allData = parsed.data;
+        }
 
         // Determine which sensors have actual data
         const hasData = {};
@@ -380,14 +408,14 @@ async function loadData() {
 
         const container = document.getElementById('sensor-toggles');
         let firstActive = true;
-        for (const [key, label] of Object.entries(meta.sensors)) {
+        for (const key of Object.keys(meta.sensors)) {
             const btn = document.createElement('button');
             const active = hasData[key] && firstActive;
             btn.className = 'sensor-btn' + (active ? ' active' : '');
             if (hasData[key] && firstActive) firstActive = false;
             btn.dataset.sensor = key;
             btn.style.setProperty('--sc', `rgb(${colorOf(key)})`);
-            btn.textContent = label;
+            btn.textContent = sensorLabel(key);
             if (!hasData[key]) {
                 btn.title = 'Nessun dato disponibile';
                 btn.disabled = true;
@@ -405,7 +433,7 @@ async function loadData() {
         // Build legend
         const legendCard    = document.getElementById('legend-card');
         const legendContent = document.getElementById('legend-content');
-        const knownLabels   = Object.values(meta.sensors).filter(lbl => SENSOR_LEGEND[lbl]);
+        const knownLabels   = Object.keys(meta.sensors).map(k => sensorLabel(k)).filter(lbl => SENSOR_LEGEND[lbl]);
         if (knownLabels.length > 0) {
             legendCard.style.display = '';
             legendContent.innerHTML = knownLabels.map(lbl => {
@@ -460,7 +488,7 @@ function updateChart() {
             const maxs  = rows.map(r => r[`${s}_max`]).filter(v => v != null);
             const mins  = rows.map(r => r[`${s}_min`]).filter(v => v != null);
             html += `<div class="stat-box" style="border-color:rgb(${colorOf(s)});min-width:150px">` +
-                `<div class="lbl" style="color:rgb(${colorOf(s)})">${meta.sensors[s]}</div>` +
+                `<div class="lbl" style="color:rgb(${colorOf(s)})">${sensorLabel(s)}</div>` +
                 `<div class="val" style="font-size:1.1rem">${means.length ? (means.reduce((a,b)=>a+b)/means.length).toFixed(2) : '—'} °C</div>` +
                 `<div class="lbl">max ${maxs.length ? Math.max(...maxs).toFixed(2) : '—'} · min ${mins.length ? Math.min(...mins).toFixed(2) : '—'}</div>` +
                 `</div>`;
@@ -487,7 +515,7 @@ function updateChart() {
             pointRadius: 0, fill: false, order: 3, yAxisID: ax,
         });
         datasets.push({
-            label: meta.sensors[s], data: rows.map(r => r[`${s}_mean`]),
+            label: sensorLabel(s), data: rows.map(r => r[`${s}_mean`]),
             borderColor: `rgba(${c},1)`, borderWidth: 2,
             pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: ax,
         });
@@ -495,7 +523,7 @@ function updateChart() {
         for (const s of active) {
             const c = colorOf(s);
             datasets.push({
-                label: meta.sensors[s], data: rows.map(r => r[`${s}_mean`]),
+                label: sensorLabel(s), data: rows.map(r => r[`${s}_mean`]),
                 borderColor: `rgba(${c},1)`, borderWidth: 2,
                 pointRadius: 0, fill: false, order: 1, tension: 0.3, yAxisID: axisFor(s),
             });
@@ -574,7 +602,7 @@ function renderTable(rows, active) {
     const thead = document.getElementById('table-head');
     const tbody = document.getElementById('table-body');
     thead.innerHTML = '<tr><th>Data</th>' +
-        active.map(s => `<th>${meta.sensors[s]} media (°C)</th><th>max (°C)</th><th>min (°C)</th>`).join('') +
+        active.map(s => `<th>${sensorLabel(s)} media (°C)</th><th>max (°C)</th><th>min (°C)</th>`).join('') +
         '</tr>';
     tbody.innerHTML = rows.map(r =>
         '<tr><td>' + r.date + '</td>' +
@@ -601,9 +629,9 @@ function downloadCSV() {
     const to     = document.getElementById('date-to').value;
     const lines  = [
         `# Stazione: ${meta.name} (${meta.station_id})`,
-        `# Sensori: ${active.map(s => meta.sensors[s]).join(', ')}`,
+        `# Sensori: ${active.map(s => sensorLabel(s)).join(', ')}`,
         `# Periodo: ${from} / ${to}`,
-        ['Data', ...active.flatMap(s => [`${meta.sensors[s]} media (°C)`, 'max (°C)', 'min (°C)'])].join(','),
+        ['Data', ...active.flatMap(s => [`${sensorLabel(s)} media (°C)`, 'max (°C)', 'min (°C)'])].join(','),
         ...rows.map(r =>
             [r.date, ...active.flatMap(s => [r[`${s}_mean`] ?? '', r[`${s}_max`] ?? '', r[`${s}_min`] ?? ''])].join(',')
         )
