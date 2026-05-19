@@ -248,9 +248,11 @@
                         <button class="step-btn" data-step="quarter">Trim.</button>
                     </div>
                 </div>
-                <div class="control-group">
-                    <label>Qualità</label>
-                    <button id="anomaly-btn" class="step-btn" onclick="toggleAnomalies()">⚠ Mostra anomalie</button>
+                <div class="control-group" style="justify-content:flex-end">
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.85rem;color:#555;font-weight:normal;text-transform:none;letter-spacing:0">
+                        <input type="checkbox" id="anomaly-check" onchange="toggleAnomalies()" style="width:15px;height:15px;cursor:pointer;accent-color:#e07b00">
+                        Mostra anomalie
+                    </label>
                 </div>
                 <button class="btn" onclick="updateChart()">Aggiorna</button>
                 <button class="btn btn-secondary" onclick="downloadCSV()">⬇ Scarica CSV</button>
@@ -362,10 +364,7 @@ function getVal(row, key, field) {
 }
 
 function toggleAnomalies() {
-    showAnomalies = !showAnomalies;
-    const btn = document.getElementById('anomaly-btn');
-    btn.textContent = showAnomalies ? '⚠ Nascondi anomalie' : '⚠ Mostra anomalie';
-    btn.classList.toggle('active', showAnomalies);
+    showAnomalies = document.getElementById('anomaly-check').checked;
     updateChart();
 }
 
