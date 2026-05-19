@@ -117,7 +117,8 @@ var uccData = {
         "sensori T acqua": "1",
         "altri parametri misurati": "",
         "anno inizio monitoraggio": "2026",
-        "collaborazioni": "Società Adriatica di Speleologia, Comune di Trieste"
+        "collaborazioni": "Società Adriatica di Speleologia, Comune di Trieste",
+        "scheda_pdf": "Schede%20stazioni/FVG-02-Teresiano/UCC-FVG-02-Teresiano.pdf"
       }
     },
     {
@@ -385,7 +386,8 @@ var uccData = {
         "sensori T acqua": "",
         "altri parametri misurati": "",
         "anno inizio monitoraggio": "2025",
-        "collaborazioni": "Team Esplorativo Acqua"
+        "collaborazioni": "Team Esplorativo Acqua",
+        "scheda_pdf": "Schede%20stazioni/PIE-11-RioMartino/UCC-PIE-11-RioMartino.pdf"
       }
     },
     {
@@ -594,7 +596,8 @@ var uccData = {
         "sensori T acqua": "1",
         "altri parametri misurati": "",
         "anno inizio monitoraggio": "2025",
-        "collaborazioni": "Università degli Uomini Originari di Costacciaro"
+        "collaborazioni": "Università degli Uomini Originari di Costacciaro",
+        "scheda_pdf": "Schede%20stazioni/UMB-01-Cucco/UCC-UMB-01-Cucco.pdf"
       }
     }
   ]
