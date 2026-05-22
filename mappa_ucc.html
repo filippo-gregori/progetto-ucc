@@ -170,13 +170,15 @@
         @media (max-width: 600px) {
             .logo { display: none; }
             .info-panel {
-                max-width: calc(100vw - 20px);
                 bottom: 10px;
+                left: 10px;
+                right: 10px;
+                max-width: none;
                 padding: 8px 12px;
             }
             .info-panel h2 { font-size: 13px; }
-            .info-panel h3 { font-size: 11px; margin-bottom: 4px; }
-            .info-panel p  { font-size: 11px; }
+            .info-sub, .info-hr, .info-hint { display: none; }
+            #station-count { font-size: 12px; margin: 0; }
             #drawer-close  { font-size: 26px; padding: 0 0 0 16px; }
             .dati-btn      { padding: 12px 14px; font-size: 14px; }
         }
@@ -197,10 +199,10 @@
 
     <div class="info-panel" id="info-panel">
         <h2>Underground Climate Change</h2>
-        <h3>Rete nazionale di monitoraggio microclimatico in grotta</h3>
-        <hr style="margin: 8px 0; border: none; border-top: 1px solid #ddd;">
+        <h3 class="info-sub">Rete nazionale di monitoraggio microclimatico in grotta</h3>
+        <hr class="info-hr" style="margin: 8px 0; border: none; border-top: 1px solid #ddd;">
         <p id="station-count" style="font-weight: bold; color: #0066cc;">Totale stazioni: 18</p>
-        <p style="font-size: 11px; color: #666;">Clicca sui marker per i dettagli</p>
+        <p class="info-hint" style="font-size: 11px; color: #666;">Clicca sui marker per i dettagli</p>
     </div>
 
     <div class="logo">
