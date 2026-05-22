@@ -169,7 +169,16 @@
 
         @media (max-width: 600px) {
             .logo { display: none; }
-            .info-panel { max-width: calc(100vw - 20px); }
+            .info-panel {
+                max-width: calc(100vw - 20px);
+                bottom: 10px;
+                padding: 8px 12px;
+            }
+            .info-panel h2 { font-size: 13px; }
+            .info-panel h3 { font-size: 11px; margin-bottom: 4px; }
+            .info-panel p  { font-size: 11px; }
+            #drawer-close  { font-size: 26px; padding: 0 0 0 16px; }
+            .dati-btn      { padding: 12px 14px; font-size: 14px; }
         }
     </style>
 </head>

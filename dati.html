@@ -203,9 +203,33 @@
             font-size: 0.9rem;
         }
 
+        .date-row   { display: flex; gap: 10px; }
+        .action-btns { display: flex; gap: 8px; align-items: flex-end; }
+
         @media (max-width: 600px) {
-            .chart-container { height: 260px; }
-            header { flex-wrap: wrap; }
+            main { margin: 10px auto; }
+            .card { padding: 14px; margin-bottom: 12px; }
+            .chart-container { height: 240px; }
+
+            header { flex-wrap: wrap; gap: 6px; padding: 10px 14px; }
+            header h1 { font-size: 1rem; }
+            .back-link { margin-left: 0; }
+
+            .controls { gap: 10px; }
+            .control-group { width: 100%; }
+            .date-row { width: 100%; }
+            .date-row .control-group { flex: 1; width: auto; }
+            .control-group input[type="date"] { width: 100%; min-height: 38px; }
+
+            .step-toggles { width: 100%; }
+            .step-btn { flex: 1; min-height: 36px; font-size: 0.85rem; }
+
+            .sensor-btn { min-height: 34px; }
+
+            .action-btns { width: 100%; }
+            .action-btns .btn { flex: 1; min-height: 42px; }
+
+            .stat-box { min-width: calc(50% - 6px); }
         }
     </style>
 </head>
@@ -235,13 +259,15 @@
                     <label>Anomalie</label>
                     <button id="anomaly-btn" class="sensor-btn" style="--sc:rgb(50,50,50)" onclick="toggleAnomalies()">⚠ Anomalie</button>
                 </div>
-                <div class="control-group">
-                    <label>Dal</label>
-                    <input type="date" id="date-from">
-                </div>
-                <div class="control-group">
-                    <label>Al</label>
-                    <input type="date" id="date-to">
+                <div class="date-row">
+                    <div class="control-group">
+                        <label>Dal</label>
+                        <input type="date" id="date-from">
+                    </div>
+                    <div class="control-group">
+                        <label>Al</label>
+                        <input type="date" id="date-to">
+                    </div>
                 </div>
                 <div class="control-group">
                     <label>Passo asse X</label>
@@ -252,8 +278,10 @@
                         <button class="step-btn" data-step="quarter">Trim.</button>
                     </div>
                 </div>
-                <button class="btn" onclick="updateChart()">Aggiorna</button>
-                <button class="btn btn-secondary" onclick="downloadCSV()">⬇ Scarica CSV</button>
+                <div class="action-btns">
+                    <button class="btn" onclick="updateChart()">Aggiorna</button>
+                    <button class="btn btn-secondary" onclick="downloadCSV()">⬇ Scarica CSV</button>
+                </div>
             </div>
         </div>
 
