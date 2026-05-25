@@ -156,6 +156,36 @@ var uccData = {
       "geometry": {
         "type": "Point",
         "coordinates": [
+          12.59853,
+          46.18567
+        ]
+      },
+      "properties": {
+        "stazione UCC": "FVG-04",
+        "nome grotta": "Grotta Vecchia Diga",
+        "num. Catasto": "FVG-786",
+        "Long. E": "12,59853",
+        "Lat. N": "46,18567",
+        "area geografica": "Dolomiti Friulane",
+        "comune": "Barcis",
+        "quota ingresso [m s.l.m]": "483",
+        "quota stazione UCC [m s.l.m]": "504",
+        "distanza da ingresso": "160",
+        "distanza da superficie": "21",
+        "sensori T aria": "1",
+        "sensori T roccia": "2",
+        "sensori T acqua": "1",
+        "altri parametri misurati": "",
+        "anno inizio monitoraggio": "2026",
+        "collaborazioni": "Unione Speleologica Pordenonese",
+        "scheda_pdf": "Schede%20stazioni/FVG-04-VecchiaDiga/UCC-VecchiaDiga.docx.pdf"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           12.50824,
           42.23651
         ]
