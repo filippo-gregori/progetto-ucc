@@ -629,6 +629,36 @@ var uccData = {
         "collaborazioni": "Università degli Uomini Originari di Costacciaro",
         "scheda_pdf": "Schede%20stazioni/UMB-01-Cucco/UCC-UMB-01-Cucco.pdf"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.36192,
+          45.65064
+        ]
+      },
+      "properties": {
+        "stazione UCC": "VEN-01",
+        "nome grotta": "Buso della Rana",
+        "num. Catasto": "0040 V VI",
+        "Long. E": "11,36192",
+        "Lat. N": "45,65064",
+        "area geografica": "Monte Casaron - Lessini",
+        "comune": "Monte di Malo",
+        "quota ingresso [m s.l.m]": "378",
+        "quota stazione UCC [m s.l.m]": "550",
+        "distanza da ingresso": "700",
+        "distanza da superficie": "45",
+        "sensori T aria": "1",
+        "sensori T roccia": "2",
+        "sensori T acqua": "1",
+        "altri parametri misurati": "",
+        "anno inizio monitoraggio": "2026",
+        "collaborazioni": "Gruppo Grotte Gastone Trevisiol - CAI Vicenza",
+        "scheda_pdf": "Schede%20stazioni/VEN-01-BdR/UCC-VEN-01-BUSO_DELLA_RANA_Monte_di_Malo_Vicenza.pdf"
+      }
     }
   ]
 };
