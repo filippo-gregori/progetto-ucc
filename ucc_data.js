@@ -659,6 +659,35 @@ var uccData = {
         "collaborazioni": "Gruppo Grotte Gastone Trevisiol - CAI Vicenza",
         "scheda_pdf": "Schede%20stazioni/VEN-01-BdR/UCC-VEN-01-BUSO_DELLA_RANA_Monte_di_Malo_Vicenza.pdf"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.30805,
+          45.84906
+        ]
+      },
+      "properties": {
+        "stazione UCC": "VDA-01",
+        "nome grotta": "Miniera di Ollomont",
+        "num. Catasto": "",
+        "Long. E": "7,30805",
+        "Lat. N": "45,84906",
+        "area geografica": "",
+        "comune": "Ollomont",
+        "quota ingresso [m s.l.m]": "",
+        "quota stazione UCC [m s.l.m]": "",
+        "distanza da ingresso": "",
+        "distanza da superficie": "",
+        "sensori T aria": "",
+        "sensori T roccia": "",
+        "sensori T acqua": "",
+        "altri parametri misurati": "",
+        "anno inizio monitoraggio": "",
+        "collaborazioni": ""
+      }
     }
   ]
 };
